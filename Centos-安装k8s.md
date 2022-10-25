@@ -46,8 +46,8 @@ vm.panic_on_oom=0 \
 fs.inotify.max_user_watches=89100 \
 EOF 
 
-## 设置yum源
-cat <<EOF > /etc/yum.repos.d/kubernetes.repo \
+## 设置kubernetes源
+cat > /etc/yum.repos.d/kubernetes.repo << EOF \
 [kubernetes] \
 name=Kubernetes \
 baseurl=https://mirrors.aliyun.com/kubernetes/yum/repos/kubernetes-el7-x86_64 \
@@ -55,7 +55,7 @@ enabled=1 \
 gpgcheck=0 \
 repo_gpgcheck=0 \
 gpgkey=https://mirrors.aliyun.com/kubernetes/yum/doc/yum-key.gpg https://mirrors.aliyun.com/kubernetes/yum/doc/rpm-package-key.gpg \
-EOF \
+EOF
 
 ##时间同步
 yum install ntpdate -y \

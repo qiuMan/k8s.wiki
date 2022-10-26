@@ -18,9 +18,12 @@ sed -ri 's/.*swap.*/#&/' /etc/fstab    # 永久
 
 
 ##机器三台 
-master：192.168.62.130 hostname: k8s-master\
-node1:192.168.62.131 hostname: k8s-node1 \
-node2:192.168.62.132 hostname: k8s-node2
+# 在master添加hosts
+cat >> /etc/hosts << EOF
+192.168.62.130 k8s-master
+192.168.62.131 k8s-node1
+192.168.62.132 k8s-node2
+EOF
 
 ## 组件构成 
 master: kube-apiserver scheduler controller-manager etcd \
@@ -45,6 +48,15 @@ vm.overcommit_memory=1 \
 vm.panic_on_oom=0 \
 fs.inotify.max_user_watches=89100 \
 EOF 
+
+## 注意配置docker的驱动为systemd 
+** 不然后面的节点会加入失败 \
+cat > /etc/docker/daemon.json << EOF \
+{ \
+  "registry-mirrors": ["https://b9pmyelo.mirror.aliyuncs.com"], \
+ "exec-opts":["native.cgroupdriver=systemd"] \
+} \
+EOF
 
 ## 设置kubernetes源
 cat > /etc/yum.repos.d/kubernetes.repo << EOF \
